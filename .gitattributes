@@ -1,0 +1,9 @@
+# Fins de linha iguais em Windows, macOS e Linux
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Dados fornecidos pelo docente: guardar exatamente como vieram
+dados/** -text

@@ -1,0 +1,20 @@
+# Segredos: a palavra-passe do Atlas nunca vai para o GitHub
+.env
+.env.*
+!.env.example
+
+# Dependências (recriam-se com npm install)
+node_modules/
+
+# Registos e temporários
+*.log
+*.tmp
+
+# IntelliJ: ficheiros pessoais (as configurações partilhadas estão em .run/)
+.idea/
+*.iml
+
+# Windows e macOS
+Thumbs.db
+desktop.ini
+.DS_Store

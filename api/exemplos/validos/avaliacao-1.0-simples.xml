@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<avaliacao xmlns="http://www.nortecsoft.pt/gateway-ia"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/avaliacao-1.0.xsd"
+           pedido="R024211" versao="1.0">
+  <dataHora>2026-07-01T11:10:00</dataHora>
+  <resultado>aceite</resultado>
+</avaliacao>

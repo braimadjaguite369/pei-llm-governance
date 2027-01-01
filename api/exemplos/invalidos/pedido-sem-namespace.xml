@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- esperado: No matching global declaration -->
+<pedido xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/pedido-1.0.xsd"
+        id="R024211" versao="1.0">
+  <programador>U001</programador>
+  <equipa>T01</equipa>
+  <projeto>P01</projeto>
+  <dataHora>2026-07-01T10:30:00</dataHora>
+  <resumo>Falha ao ler o token no módulo de autenticação</resumo>
+  <tarefa>
+    <correcao>
+      <mensagemErro>TypeError: Cannot read properties of null (reading 'token')</mensagemErro>
+      <comportamentoEsperado>Sem sessão iniciada, a função devolve null em vez de falhar.</comportamentoEsperado>
+    </correcao>
+  </tarefa>
+  <contexto linguagem="typescript">
+    <ficheiro caminho="src/autenticacao/sessao.ts">
+      <excerto linhaInicial="12"><![CDATA[export function obterToken(sessao: Sessao | null): string | null {
+  if (sessao.token.length > 0 && !sessao.expirada) {
+    return sessao.token;
+  }
+  return null;
+}]]></excerto>
+    </ficheiro>
+  </contexto>
+  <restricoes>
+    <modelo>M2</modelo>
+    <maxTokensResposta>1500</maxTokensResposta>
+    <classificacaoDados>interno</classificacaoDados>
+  </restricoes>
+  <templateVersao>1</templateVersao>
+</pedido>

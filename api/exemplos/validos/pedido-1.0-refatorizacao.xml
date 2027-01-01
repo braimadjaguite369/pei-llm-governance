@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido xmlns="http://www.nortecsoft.pt/gateway-ia"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/pedido-1.0.xsd"
+        id="R024212" versao="1.0">
+  <programador>U002</programador>
+  <equipa>T02</equipa>
+  <projeto>P04</projeto>
+  <dataHora>2026-07-01T11:05:20</dataHora>
+  <resumo>Eliminar código duplicado no cálculo dos totais da encomenda</resumo>
+  <tarefa>
+    <refatorizacao>
+      <objetivo>eliminar_duplicacao</objetivo>
+      <manterInterface>true</manterInterface>
+    </refatorizacao>
+  </tarefa>
+  <contexto linguagem="swift">
+    <ficheiro caminho="Encomendas/Totais.swift">
+      <excerto linhaInicial="1"><![CDATA[func totalComIva(_ valor: Double) -> Double { return valor * 1.23 }
+func portesComIva(_ valor: Double) -> Double { return valor * 1.23 }]]></excerto>
+    </ficheiro>
+  </contexto>
+  <restricoes>
+    <modelo>M1</modelo>
+    <maxTokensResposta>2000</maxTokensResposta>
+    <classificacaoDados>interno</classificacaoDados>
+  </restricoes>
+  <templateVersao>2</templateVersao>
+</pedido>

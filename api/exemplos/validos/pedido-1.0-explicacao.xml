@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido xmlns="http://www.nortecsoft.pt/gateway-ia"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/pedido-1.0.xsd"
+        id="R024214" versao="1.0">
+  <programador>U004</programador>
+  <equipa>T04</equipa>
+  <projeto>P14</projeto>
+  <dataHora>2026-07-02T14:40:10</dataHora>
+  <resumo>Explicar o funcionamento do envio de notificações em lote</resumo>
+  <tarefa>
+    <explicacao>
+      <formato>explicacao</formato>
+      <destinatario>junior</destinatario>
+    </explicacao>
+  </tarefa>
+  <contexto linguagem="java">
+    <ficheiro caminho="src/main/java/pt/nortecsoft/notificacoes/EnvioLote.java">
+      <excerto linhaInicial="30"><![CDATA[void enviar(List<Notificacao> lista) {
+  for (int i = 0; i < lista.size(); i += 100) {
+    cliente.enviar(lista.subList(i, Math.min(i + 100, lista.size())));
+  }
+}]]></excerto>
+    </ficheiro>
+  </contexto>
+  <restricoes>
+    <modelo>M1</modelo>
+    <maxTokensResposta>1200</maxTokensResposta>
+    <classificacaoDados>publico</classificacaoDados>
+  </restricoes>
+  <templateVersao>1</templateVersao>
+</pedido>

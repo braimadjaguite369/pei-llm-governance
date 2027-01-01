@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pedido de assistência, versão 1.0 do vocabulário: o conteúdo base, sem acrescentos. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://www.nortecsoft.pt/gateway-ia"
+           targetNamespace="http://www.nortecsoft.pt/gateway-ia"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="pedido-base.xsd"/>
+
+  <xs:element name="pedido">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="tipoPedidoBase">
+          <xs:attribute name="versao" type="xs:string" use="required" fixed="1.0"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
+
+
+

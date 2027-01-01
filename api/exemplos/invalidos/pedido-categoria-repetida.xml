@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- esperado: categoriaUnica -->
+<pedido xmlns="http://www.nortecsoft.pt/gateway-ia"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/pedido-1.0.xsd"
+        id="R024215" versao="1.0">
+  <programador>U010</programador>
+  <equipa>T04</equipa>
+  <projeto>P07</projeto>
+  <dataHora>2026-07-03T16:20:45</dataHora>
+  <resumo>Verificar validação de entradas no gateway de pagamentos</resumo>
+  <tarefa>
+    <seguranca>
+      <categoria>injecao</categoria>
+      <categoria>injecao</categoria>
+    </seguranca>
+  </tarefa>
+  <contexto linguagem="java">
+    <ficheiro caminho="src/main/java/pt/nortecsoft/pagamentos/PagamentoDao.java">
+      <excerto linhaInicial="48"><![CDATA[String sql = "SELECT * FROM pagamentos WHERE cliente = '" + clienteId + "'";
+return ligacao.createStatement().executeQuery(sql);]]></excerto>
+    </ficheiro>
+    <ficheiro caminho="src/main/java/pt/nortecsoft/pagamentos/PagamentoController.java">
+      <excerto linhaInicial="21"><![CDATA[@GetMapping("/pagamentos/{clienteId}")
+public List<Pagamento> listar(@PathVariable String clienteId) {
+  return dao.listar(clienteId);
+}]]></excerto>
+    </ficheiro>
+  </contexto>
+  <restricoes>
+    <modelo>M5</modelo>
+    <maxTokensResposta>2500</maxTokensResposta>
+    <classificacaoDados>confidencial</classificacaoDados>
+  </restricoes>
+  <templateVersao>2</templateVersao>
+</pedido>

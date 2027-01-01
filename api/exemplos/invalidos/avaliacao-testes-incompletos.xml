@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- esperado: Missing child element(s) -->
+<avaliacao xmlns="http://www.nortecsoft.pt/gateway-ia"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/avaliacao-1.0.xsd"
+           pedido="R024213" versao="1.0">
+  <dataHora>2026-07-02T10:02:30</dataHora>
+  <resultado>aceite_com_alteracoes</resultado>
+  <testes>
+    <gerados>12</gerados>
+  </testes>
+  <comentario>Dois testes usavam um formato de código postal antigo.</comentario>
+</avaliacao>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Avaliação de uma resposta, versão 1.0 do vocabulário. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://www.nortecsoft.pt/gateway-ia"
+           targetNamespace="http://www.nortecsoft.pt/gateway-ia"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="comum.xsd"/>
+
+  <xs:simpleType name="tipoResultado">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aceite"/>
+      <xs:enumeration value="aceite_com_alteracoes"/>
+      <xs:enumeration value="rejeitado"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoNumeroTestes">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:maxInclusive value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Os dois números vêm sempre juntos. A API confirma que passaram <= gerados,
+       porque o XSD 1.0 não compara dois valores. -->
+  <xs:complexType name="tipoResultadoTestes">
+    <xs:sequence>
+      <xs:element name="gerados" type="tipoNumeroTestes"/>
+      <xs:element name="passaram" type="tipoNumeroTestes"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="avaliacao">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="dataHora" type="tipoDataHora"/>
+        <xs:element name="resultado" type="tipoResultado"/>
+        <!-- Só nos pedidos de testes. O XSD não conhece o pedido, por isso é a API que confirma. -->
+        <xs:element name="testes" type="tipoResultadoTestes" minOccurs="0"/>
+        <xs:element name="comentario" type="tipoTexto" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="pedido" type="tipoPedidoId" use="required"/>
+      <xs:attribute name="versao" type="xs:string" use="required" fixed="1.0"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

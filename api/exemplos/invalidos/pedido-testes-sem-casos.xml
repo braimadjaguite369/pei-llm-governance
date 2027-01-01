@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- esperado: Expected is ( {http://www.nortecsoft.pt/gateway-ia}caso ) -->
+<pedido xmlns="http://www.nortecsoft.pt/gateway-ia"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.nortecsoft.pt/gateway-ia ../../xsd/pedido-1.0.xsd"
+        id="R024213" versao="1.0">
+  <programador>U005</programador>
+  <equipa>T05</equipa>
+  <projeto>P09</projeto>
+  <dataHora>2026-07-02T09:15:00</dataHora>
+  <resumo>Gerar testes unitários para a validação do código postal</resumo>
+  <tarefa>
+    <testes>
+      <framework>Jest</framework>
+      <ambito>unitario</ambito>
+    </testes>
+  </tarefa>
+  <contexto linguagem="typescript">
+    <ficheiro caminho="src/validacao/codigoPostal.ts">
+      <excerto linhaInicial="1"><![CDATA[export const codigoPostalValido = (texto: string): boolean =>
+  /^[0-9]{4}-[0-9]{3}$/.test(texto);]]></excerto>
+    </ficheiro>
+  </contexto>
+  <restricoes>
+    <modelo>M4</modelo>
+    <maxTokensResposta>3000</maxTokensResposta>
+    <classificacaoDados>interno</classificacaoDados>
+  </restricoes>
+  <templateVersao>2</templateVersao>
+</pedido>

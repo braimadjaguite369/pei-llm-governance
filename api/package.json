@@ -1,0 +1,22 @@
+{
+  "name": "pei-llm-governance",
+  "version": "1.0.0",
+  "description": "Gateway de IA da NortecSoft (TP de PEI)",
+  "main": "app.js",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "verificar": "node scripts/verificar-ambiente.js",
+    "testar:xsd": "node scripts/testar-xsd.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "mongodb": "^7.9.0",
+    "saxon-js": "^2.7.0",
+    "swagger-ui-express": "^5.0.1",
+    "xmllint-wasm": "^5.0.0",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pedidoId": "R024212",
+  "versaoVocabulario": "1.0",
+  "dataHora": "2026-07-01T11:05:20",
+  "userId": "U002",
+  "equipaId": "T02",
+  "projetoId": "P04",
+  "resumo": "Eliminar código duplicado no cálculo dos totais da encomenda",
+  "tipoTarefa": "refatorizacao",
+  "dadosTarefa": {
+    "objetivo": "eliminar_duplicacao",
+    "manterInterface": true
+  },
+  "linguagem": "swift",
+  "ficheiros": [
+    {
+      "caminho": "Encomendas/Totais.swift",
+      "excertos": [
+        {
+          "linhaInicial": 1,
+          "codigo": "func totalComIva(_ valor: Double) -> Double { return valor * 1.23 }\nfunc portesComIva(_ valor: Double) -> Double { return valor * 1.23 }"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M1",
+  "maxTokensResposta": 2000,
+  "classificacaoDados": "interno",
+  "templateVersao": 2,
+  "criteriosAceitacao": []
+}

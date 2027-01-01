@@ -12,6 +12,10 @@ const ESQUEMAS = fs.readdirSync(PASTA_XSD)
   .filter(f => f.endsWith(".xsd"))
   .map(f => ({ fileName: f, contents: fs.readFileSync(path.join(PASTA_XSD, f), "utf8") }));
 
+const FOLHAS = Object.fromEntries(fs.readdirSync(PASTA_XSLT)
+  .filter(f => f.endsWith(".xsl"))
+  .map(f => [f, fs.readFileSync(path.join(PASTA_XSLT, f), "utf8")]));
+
 // Escolhe o XSD pela versão escrita no documento: "pedido" com versao="1.1" -> "pedido-1.1.xsd".
 // Devolve null se o XML estiver mal formado ou se a versão não existir.
 function escolherXsd(xml, documento) {
@@ -41,8 +45,14 @@ async function validarXML(xml, ficheiroXsd) {
 // Converte o documento xml (texto) num objeto JavaScript com a folha XSLT indicada
 // (nome do ficheiro na pasta xslt; a folha produz JSON com <xsl:output method="json"/>).
 function transformarXML(xml, ficheiroXsl) {
-  // TODO
-  throw new Error("transformarXML ainda não foi implementada");
+  const xsl = FOLHAS[ficheiroXsl];
+  if (!xsl) throw new Error(`XSLT inexistente: ${ficheiroXsl}`);
+  const json = SaxonJS.XPath.evaluate(
+    "transform(map { 'stylesheet-text': $xsl, 'source-node': parse-xml($xml), 'delivery-format': 'serialized' })?output",
+    [],
+    { params: { xsl, xml } }
+  );
+  return JSON.parse(json);
 }
 
 module.exports = { escolherXsd, validarXML, transformarXML };

@@ -1,0 +1,42 @@
+{
+  "pedidoId": "R024215",
+  "versaoVocabulario": "1.0",
+  "dataHora": "2026-07-03T16:20:45",
+  "userId": "U010",
+  "equipaId": "T04",
+  "projetoId": "P07",
+  "resumo": "Verificar validação de entradas no gateway de pagamentos",
+  "tipoTarefa": "seguranca",
+  "dadosTarefa": {
+    "categorias": [
+      "injecao",
+      "controlo_acesso"
+    ]
+  },
+  "linguagem": "java",
+  "ficheiros": [
+    {
+      "caminho": "src/main/java/pt/nortecsoft/pagamentos/PagamentoDao.java",
+      "excertos": [
+        {
+          "linhaInicial": 48,
+          "codigo": "String sql = \"SELECT * FROM pagamentos WHERE cliente = '\" + clienteId + \"'\";\nreturn ligacao.createStatement().executeQuery(sql);"
+        }
+      ]
+    },
+    {
+      "caminho": "src/main/java/pt/nortecsoft/pagamentos/PagamentoController.java",
+      "excertos": [
+        {
+          "linhaInicial": 21,
+          "codigo": "@GetMapping(\"/pagamentos/{clienteId}\")\npublic List<Pagamento> listar(@PathVariable String clienteId) {\n  return dao.listar(clienteId);\n}"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M5",
+  "maxTokensResposta": 2500,
+  "classificacaoDados": "confidencial",
+  "templateVersao": 2,
+  "criteriosAceitacao": []
+}

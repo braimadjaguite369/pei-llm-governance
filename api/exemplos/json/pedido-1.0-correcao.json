@@ -1,0 +1,31 @@
+{
+  "pedidoId": "R024211",
+  "versaoVocabulario": "1.0",
+  "dataHora": "2026-07-01T10:30:00",
+  "userId": "U001",
+  "equipaId": "T01",
+  "projetoId": "P01",
+  "resumo": "Falha ao ler o token no módulo de autenticação",
+  "tipoTarefa": "correcao",
+  "dadosTarefa": {
+    "mensagemErro": "TypeError: Cannot read properties of null (reading 'token')",
+    "comportamentoEsperado": "Sem sessão iniciada, a função devolve null em vez de falhar."
+  },
+  "linguagem": "typescript",
+  "ficheiros": [
+    {
+      "caminho": "src/autenticacao/sessao.ts",
+      "excertos": [
+        {
+          "linhaInicial": 12,
+          "codigo": "export function obterToken(sessao: Sessao | null): string | null {\n  if (sessao.token.length > 0 && !sessao.expirada) {\n    return sessao.token;\n  }\n  return null;\n}"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M2",
+  "maxTokensResposta": 1500,
+  "classificacaoDados": "interno",
+  "templateVersao": 1,
+  "criteriosAceitacao": []
+}

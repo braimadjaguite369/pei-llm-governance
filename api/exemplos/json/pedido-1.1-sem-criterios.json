@@ -1,0 +1,31 @@
+{
+  "pedidoId": "R024217",
+  "versaoVocabulario": "1.1",
+  "dataHora": "2026-07-02T14:40:10",
+  "userId": "U004",
+  "equipaId": "T04",
+  "projetoId": "P14",
+  "resumo": "Explicar o funcionamento do envio de notificações em lote",
+  "tipoTarefa": "explicacao",
+  "dadosTarefa": {
+    "formato": "explicacao",
+    "destinatario": "junior"
+  },
+  "linguagem": "java",
+  "ficheiros": [
+    {
+      "caminho": "src/main/java/pt/nortecsoft/notificacoes/EnvioLote.java",
+      "excertos": [
+        {
+          "linhaInicial": 30,
+          "codigo": "void enviar(List<Notificacao> lista) {\n  for (int i = 0; i < lista.size(); i += 100) {\n    cliente.enviar(lista.subList(i, Math.min(i + 100, lista.size())));\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M1",
+  "maxTokensResposta": 1200,
+  "classificacaoDados": "publico",
+  "templateVersao": 1,
+  "criteriosAceitacao": []
+}

@@ -1,0 +1,36 @@
+{
+  "pedidoId": "R024213",
+  "versaoVocabulario": "1.0",
+  "dataHora": "2026-07-02T09:15:00",
+  "userId": "U005",
+  "equipaId": "T05",
+  "projetoId": "P09",
+  "resumo": "Gerar testes unitários para a validação do código postal",
+  "tipoTarefa": "testes",
+  "dadosTarefa": {
+    "framework": "Jest",
+    "ambito": "unitario",
+    "casos": [
+      "Código postal válido, com hífen",
+      "Código postal sem hífen",
+      "Texto vazio"
+    ]
+  },
+  "linguagem": "typescript",
+  "ficheiros": [
+    {
+      "caminho": "src/validacao/codigoPostal.ts",
+      "excertos": [
+        {
+          "linhaInicial": 1,
+          "codigo": "export const codigoPostalValido = (texto: string): boolean =>\n  /^[0-9]{4}-[0-9]{3}$/.test(texto);"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M4",
+  "maxTokensResposta": 3000,
+  "classificacaoDados": "interno",
+  "templateVersao": 2,
+  "criteriosAceitacao": []
+}

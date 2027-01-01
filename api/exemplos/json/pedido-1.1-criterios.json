@@ -1,0 +1,34 @@
+{
+  "pedidoId": "R024216",
+  "versaoVocabulario": "1.1",
+  "dataHora": "2026-07-06T10:00:00",
+  "userId": "U003",
+  "equipaId": "T03",
+  "projetoId": "P13",
+  "resumo": "Corrigir encoding UTF-8 no importador de ficheiros CSV",
+  "tipoTarefa": "correcao",
+  "dadosTarefa": {
+    "mensagemErro": "UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 14",
+    "comportamentoEsperado": "O ficheiro é lido com os acentos corretos."
+  },
+  "linguagem": "python",
+  "ficheiros": [
+    {
+      "caminho": "importador/leitor.py",
+      "excertos": [
+        {
+          "linhaInicial": 5,
+          "codigo": "def ler(caminho):\n    with open(caminho, encoding=\"ascii\") as ficheiro:\n        return ficheiro.read()"
+        }
+      ]
+    }
+  ],
+  "modeloId": "M2",
+  "maxTokensResposta": 1000,
+  "classificacaoDados": "interno",
+  "templateVersao": 2,
+  "criteriosAceitacao": [
+    "Os nomes com acentos ficam iguais aos do ficheiro original.",
+    "Não são acrescentadas dependências ao projeto."
+  ]
+}

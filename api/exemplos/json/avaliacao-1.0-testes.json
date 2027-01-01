@@ -1,0 +1,9 @@
+{
+  "pedidoId": "R024213",
+  "versaoVocabulario": "1.0",
+  "dataHora": "2026-07-02T10:02:30",
+  "resultado": "aceite_com_alteracoes",
+  "testesGerados": 12,
+  "testesPassaram": 10,
+  "comentario": "Dois testes usavam um formato de código postal antigo."
+}

@@ -55,4 +55,25 @@ function transformarXML(xml, ficheiroXsl) {
   return JSON.parse(json);
 }
 
-module.exports = { escolherXsd, validarXML, transformarXML };
+// Lê o que for possível de um pedido inválido, para se saber de quem era ao registar a recusa.
+// Não usa a XSLT, que conta com um documento já validado. XML mal formado devolve {}.
+function lerPedidoInvalido(xml) {
+  try {
+    const json = SaxonJS.XPath.evaluate(`
+      parse-xml($xml)/*/serialize(map {
+        'pedidoId':   string(@id),
+        'dataHora':   normalize-space(*:dataHora[1]),
+        'userId':     string(*:programador[1]),
+        'equipaId':   string(*:equipa[1]),
+        'projetoId':  string(*:projeto[1]),
+        'tipoTarefa': string(*:tarefa[1]/*[1]/local-name()),
+        'linguagem':  string(*:contexto[1]/@linguagem),
+        'modeloId':   string(*:restricoes[1]/*:modelo[1])
+      }, map { 'method': 'json' })`, [], { params: { xml } });
+    return Object.fromEntries(Object.entries(JSON.parse(json)).filter(([, valor]) => valor !== ""));
+  } catch {
+    return {};
+  }
+}
+
+module.exports = { escolherXsd, validarXML, transformarXML, lerPedidoInvalido };

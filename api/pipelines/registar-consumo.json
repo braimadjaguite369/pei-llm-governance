@@ -1,0 +1,30 @@
+[
+  { "$match": { "$expr": { "$eq": ["$_id", "$$pedidoId"] } } },
+  { "$match": { "estado": "respondido" } },
+
+  { "$project": {
+    "_id": { "$concat": ["$equipaId", "_", "$mesConsumo"] },
+    "equipaId": 1,
+    "mes": "$mesConsumo",
+    "pedidos": { "$literal": 1 },
+    "tokensInput": 1,
+    "tokensOutput": 1,
+    "custoEUR": 1,
+    "atualizadoEm": "$$NOW"
+  } },
+
+  { "$merge": {
+    "into": "consumo_mensal",
+    "on": "_id",
+    "whenMatched": [
+      { "$set": {
+        "pedidos": { "$add": ["$pedidos", "$$new.pedidos"] },
+        "tokensInput": { "$add": ["$tokensInput", "$$new.tokensInput"] },
+        "tokensOutput": { "$add": ["$tokensOutput", "$$new.tokensOutput"] },
+        "custoEUR": { "$round": [{ "$add": ["$custoEUR", "$$new.custoEUR"] }, 8] },
+        "atualizadoEm": "$$new.atualizadoEm"
+      } }
+    ],
+    "whenNotMatched": "insert"
+  } }
+]

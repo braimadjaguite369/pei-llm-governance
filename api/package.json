@@ -10,6 +10,7 @@
     "verificar": "node scripts/verificar-ambiente.js",
     "carga": "node scripts/carga-inicial.js",
     "testar:politicas": "node scripts/testar-politicas.js",
+    "testar:pedidos": "node scripts/testar-pedidos.js",
     "testar:xsd": "node scripts/testar-xsd.js",
     "testar:xslt": "node scripts/testar-xslt.js"
   },

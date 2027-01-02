@@ -1,0 +1,88 @@
+[
+  { "$match": { "$expr": { "$eq": ["$_id", "$$equipaId"] } } },
+
+  { "$lookup": {
+    "from": "utilizadores",
+    "pipeline": [
+      { "$match": { "$expr": { "$and": [
+        { "$eq": ["$_id", "$$userId"] },
+        { "$eq": ["$equipaId", "$$equipaId"] }
+      ] } } },
+      { "$project": { "_id": 1 } }
+    ],
+    "as": "utilizador"
+  } },
+  { "$lookup": {
+    "from": "projetos",
+    "pipeline": [
+      { "$match": { "$expr": { "$and": [
+        { "$eq": ["$_id", "$$projetoId"] },
+        { "$eq": ["$equipaId", "$$equipaId"] }
+      ] } } },
+      { "$project": { "_id": 1 } }
+    ],
+    "as": "projeto"
+  } },
+  { "$lookup": {
+    "from": "modelos",
+    "pipeline": [
+      { "$match": { "$expr": { "$eq": ["$_id", "$$modeloId"] } } }
+    ],
+    "as": "modelo"
+  } },
+
+  { "$set": {
+    "mes": { "$dateToString": { "date": "$$NOW", "format": "%Y-%m", "timezone": "Europe/Lisbon" } }
+  } },
+  { "$lookup": {
+    "from": "consumo_mensal",
+    "let": { "chave": { "$concat": ["$_id", "_", "$mes"] } },
+    "pipeline": [
+      { "$match": { "$expr": { "$eq": ["$_id", "$$chave"] } } },
+      { "$project": { "custoEUR": 1 } }
+    ],
+    "as": "consumo"
+  } },
+
+  { "$set": {
+    "modelo": { "$first": "$modelo" },
+    "gastoEUR": { "$ifNull": [{ "$first": "$consumo.custoEUR" }, 0] },
+    "niveis": ["publico", "interno", "confidencial"]
+  } },
+
+  { "$set": {
+    "motivoRejeicao": { "$switch": {
+      "branches": [
+        { "case": { "$or": [
+          { "$eq": [{ "$size": "$utilizador" }, 0] },
+          { "$eq": [{ "$size": "$projeto" }, 0] }
+        ] },
+          "then": "referencia_invalida" },
+        { "case": { "$or": [
+          { "$not": [{ "$in": ["$$modeloId", "$modelosAutorizados"] }] },
+          { "$eq": [{ "$type": "$modelo" }, "missing"] }
+        ] },
+          "then": "modelo_nao_autorizado" },
+        { "case": { "$gt": [
+          { "$indexOfArray": ["$niveis", "$$classificacaoDados"] },
+          { "$indexOfArray": ["$niveis", "$modelo.classificacaoMaxDados"] }
+        ] },
+          "then": "dados_confidenciais" },
+        { "case": { "$gte": ["$gastoEUR", "$orcamentoMensalEUR"] },
+          "then": "orcamento_esgotado" }
+      ],
+      "default": null
+    } }
+  } },
+
+  { "$project": {
+    "_id": 0,
+    "equipaId": "$_id",
+    "mes": 1,
+    "motivoRejeicao": 1,
+    "orcamentoMensalEUR": 1,
+    "gastoEUR": 1,
+    "precoInputPor1MTokensEUR": "$modelo.precoInputPor1MTokensEUR",
+    "precoOutputPor1MTokensEUR": "$modelo.precoOutputPor1MTokensEUR"
+  } }
+]
